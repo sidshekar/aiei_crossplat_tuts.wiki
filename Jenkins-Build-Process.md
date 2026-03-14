@@ -1,0 +1,106 @@
+Welcome to the aiei_crossplat_tuts wiki!
+
+Jenkins Script
+`
+pipeline { agent any
+
+    // Set Environment variables
+    environment {
+        UAT_PATH      = "C:\\Program Files\\Epic Games\\UE_5.4\\Engine\\Build\\BatchFiles\\RunUAT.bat"
+        ENGINE_EDITOR_PATH = "C:\\EpicGames\\UE_5.4\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe"
+        PROJECT_PATH  = "${WORKSPACE}\\jenkinsTestFPS.uproject"
+        BUILD_OUTPUT  = "${WORKSPACE}\\jenkinsTestFPS"
+    }
+
+// Stages go under Stages
+    stages {
+
+        // initialize stage
+        stage('Initialize Build Tag') { 
+            steps { 
+                script { 
+                        def timestamp = new Date().format('yyyyMMdd_HHmm') 
+                        env.BUILD_TAG = "${env.BUILD_NUMBER}_${timestamp}" 
+                        echo "Build tag set to: ${env.BUILD_TAG}" 
+                } 
+            } 
+        }
+
+        // Checkout from repo stage
+        stage('Checkout') {
+            steps {
+                checkout([$class: 'GitSCM',
+                    branches: [[name: '*/master']],
+                    userRemoteConfigs: [[url: 'https://github.com/sidshekar/aiei_crossplat_tuts',
+                    credentialsId: 'sidshekar-jenkins-test']],
+                    extensions: [
+                        [$class: 'CloneOption', timeout: 120, shallow: true, depth: 1, noTags: false, honorRefspec: true],
+                        [$class: 'CheckoutOption', timeout: 120],
+                        [$class: 'GitLFSPull']
+                    ]
+                ])
+            }
+        }
+
+        // Windows build stage
+        stage('Build') {
+        steps {
+            echo "Compiling C++ source code..."
+            bat """
+            call "%UAT_PATH%" BuildCookRun ^
+             -project="%PROJECT_PATH%" ^
+             -noP4 ^
+             -platform=Win64 ^
+             -clientconfig=Development ^
+             -build ^
+             -cook ^
+             -stage ^
+             -pak ^
+             -archive ^
+             -archivedirectory="%BUILD_OUTPUT%\\WindowsBuild_${env.BUILD_TAG}" ^
+             -cookdir=/Game ^
+             -unversionedcookedcontent ^
+             -clean ^
+             -NoXGE ^
+             -IgnoreCookErrors ^
+             -CrashReporter
+            """
+        }
+    }
+
+    // zipping the build stage
+    stage('Zip Windows Build') {
+            steps {
+                bat """
+                powershell -Command "Compress-Archive -Path '%BUILD_OUTPUT%\\WindowsBuild_${env.BUILD_TAG}\\*' -DestinationPath '%WORKSPACE%\\WindowsBuild_${env.BUILD_TAG}.zip' -Force"
+                """
+            }
+        }
+
+
+}// stages end bracket
+
+post {
+    success {
+        echo "Unreal Engine build completed successfully!"
+
+        echo "Archiving artifacts..."
+
+        archiveArtifacts artifacts: "WindowsBuild_${env.BUILD_TAG}.zip", allowEmptyArchive: true
+
+        echo "Build artifacts available at:"
+        echo "${env.BUILD_URL}artifact/"
+
+    }
+    failure {
+        echo "Build failed. Check the logs under the Jenkins console output."
+    }
+}
+
+
+
+} // pipeline end
+
+
+`
+
