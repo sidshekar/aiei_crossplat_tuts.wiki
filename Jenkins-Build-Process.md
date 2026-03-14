@@ -14,7 +14,6 @@ In github click your avatar-> Go to settings-> Developer Settings (at the bottom
 <img width="1300" height="633" alt="image" src="https://github.com/user-attachments/assets/8f40fcf3-f5db-4cad-851a-51f8964e745a" />
 
 # 3 .Jenkins Build Script
-# ========================
 
      //Jenkins Script
 
