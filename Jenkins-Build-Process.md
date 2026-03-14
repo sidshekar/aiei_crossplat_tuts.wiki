@@ -1,11 +1,11 @@
 Welcome to the aiei_crossplat_tuts wiki!
 
-1. Get Access Token from Github
+# 1. Get Access Token from Github
 ==================================== 
-      In github click your avatar-> Go to settings-> Developer Settings (at the bottom) -> Personal Access Tokens -> Tokens (Classic) -> Generate New     Token -> Generate New Token (Classic) -> Set Note (Give a small description) -> set Expiration (as needed could select No Expiration) -> select all tickboxes (not all are required, but to be safe just select all) -> Click Generate Token -> Copy the token generated it will be required in Jenkins. 
+In github click your avatar-> Go to settings-> Developer Settings (at the bottom) -> Personal Access Tokens -> Tokens (Classic) -> Generate New Token -> Generate New Token (Classic) -> Set Note (Give a small description) -> set Expiration (as needed could select No Expiration) -> select all tickboxes (not all are required, but to be safe just select all) -> Click Generate Token -> Copy the token generated it will be required in Jenkins. 
 
 
-2. Set Credentials in Jenkins
+# 2. Set Credentials in Jenkins
 ============================== 
       In Jenkins go to Settings (Gear) ->Credentials-> Add Credentials-> 
 
@@ -15,8 +15,8 @@ Welcome to the aiei_crossplat_tuts wiki!
 
       <img width="1300" height="633" alt="image" src="https://github.com/user-attachments/assets/8f40fcf3-f5db-4cad-851a-51f8964e745a" />
 
-3.Jenkins Build Script
-========================
+# 3 .Jenkins Build Script
+# ========================
 
      //Jenkins Script
 
