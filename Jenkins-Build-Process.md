@@ -126,5 +126,12 @@ Welcome to the aiei_crossplat_tuts wiki!
       } // pipeline end
 
 
+# 4. On Jenkins server this is what happens
 
+<img width="733" height="514" alt="image" src="https://github.com/user-attachments/assets/f1f460ac-7991-416b-a174-cacf11a99ac6" />
+
+
+<img width="996" height="221" alt="image" src="https://github.com/user-attachments/assets/64e30788-82b6-4bd2-a0ae-2e1c834fb2db" />
+
+<img width="867" height="566" alt="image" src="https://github.com/user-attachments/assets/910d5188-796b-43da-907a-bf0e4509b9d0" />
 
