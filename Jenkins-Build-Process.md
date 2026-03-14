@@ -1,19 +1,37 @@
 Welcome to the aiei_crossplat_tuts wiki!
 
-Jenkins Script
-`
-pipeline { agent any
+1. Get Access Token from Github
+==================================== 
+In github click your avatar-> Go to settings-> Developer Settings (at the bottom) -> Personal Access Tokens -> Tokens (Classic) -> Generate New Token -> Generate New Token (Classic) -> Set Note (Give a small description) -> set Expiration (as needed could select No Expiration) -> select all tickboxes (not all are required, but to be safe just select all) -> Click Generate Token -> Copy the token generated it will be required in Jenkins. 
 
-    // Set Environment variables
-    environment {
+
+2. Set Credentials in Jenkins
+============================== 
+In Jenkins go to Settings (Gear) ->Credentials-> Add Credentials-> 
+
+Set Username - this is your git user name
+password - paste you access to token you generated here
+id - Give an id. remember this id as it will be needed in the jenkins script
+
+<img width="1300" height="633" alt="image" src="https://github.com/user-attachments/assets/8f40fcf3-f5db-4cad-851a-51f8964e745a" />
+
+3.Jenkins Build Script
+========================
+
+     //Jenkins Script
+
+     pipeline { agent any
+
+     // Set Environment variables
+     environment {
         UAT_PATH      = "C:\\Program Files\\Epic Games\\UE_5.4\\Engine\\Build\\BatchFiles\\RunUAT.bat"
         ENGINE_EDITOR_PATH = "C:\\EpicGames\\UE_5.4\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe"
         PROJECT_PATH  = "${WORKSPACE}\\jenkinsTestFPS.uproject"
         BUILD_OUTPUT  = "${WORKSPACE}\\jenkinsTestFPS"
-    }
+     }
 
-// Stages go under Stages
-    stages {
+     // Stages go under Stages
+     stages {
 
         // initialize stage
         stage('Initialize Build Tag') { 
@@ -65,11 +83,11 @@ pipeline { agent any
              -IgnoreCookErrors ^
              -CrashReporter
             """
-        }
-    }
+         }
+     }
 
-    // zipping the build stage
-    stage('Zip Windows Build') {
+     // zipping the build stage
+     stage('Zip Windows Build') {
             steps {
                 bat """
                 powershell -Command "Compress-Archive -Path '%BUILD_OUTPUT%\\WindowsBuild_${env.BUILD_TAG}\\*' -DestinationPath '%WORKSPACE%\\WindowsBuild_${env.BUILD_TAG}.zip' -Force"
@@ -78,10 +96,10 @@ pipeline { agent any
         }
 
 
-}// stages end bracket
+      }// stages end bracket
 
-post {
-    success {
+      post {
+      success {
         echo "Unreal Engine build completed successfully!"
 
         echo "Archiving artifacts..."
@@ -91,16 +109,16 @@ post {
         echo "Build artifacts available at:"
         echo "${env.BUILD_URL}artifact/"
 
-    }
-    failure {
+       }
+       failure {
         echo "Build failed. Check the logs under the Jenkins console output."
-    }
-}
+        }
+      }
 
 
 
-} // pipeline end
+      } // pipeline end
 
 
-`
+
 
