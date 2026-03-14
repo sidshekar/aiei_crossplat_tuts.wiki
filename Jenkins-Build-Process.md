@@ -20,6 +20,9 @@ Welcome to the aiei_crossplat_tuts wiki!
 
 # 3 .Jenkins Build Script
 
+<img width="1147" height="616" alt="image" src="https://github.com/user-attachments/assets/8e75a83f-d535-441d-a32c-d7f6e4aefe53" />
+
+
      //Jenkins Script
 
      pipeline { agent any
@@ -29,7 +32,7 @@ Welcome to the aiei_crossplat_tuts wiki!
         UAT_PATH      = "C:\\Program Files\\Epic Games\\UE_5.4\\Engine\\Build\\BatchFiles\\RunUAT.bat"
         ENGINE_EDITOR_PATH = "C:\\EpicGames\\UE_5.4\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe"
         PROJECT_PATH  = "${WORKSPACE}\\jenkinsTestFPS.uproject"
-        BUILD_OUTPUT  = "${WORKSPACE}\\jenkinsTestFPS"
+        BUILD_OUTPUT  = "${WORKSPACE}\\builds\\jenkinsTestFPS"
      }
 
      // Stages go under Stages
@@ -50,9 +53,9 @@ Welcome to the aiei_crossplat_tuts wiki!
         stage('Checkout') {
             steps {
                 checkout([$class: 'GitSCM',
-                    branches: [[name: '*/master']],
-                    userRemoteConfigs: [[url: 'https://github.com/sidshekar/aiei_crossplat_tuts',
-                    credentialsId: 'sidshekar-jenkins-test']],
+                    branches: [[name: '*/master']], // could be main or master, so check
+                    userRemoteConfigs: [[url: 'https://github.com/sidshekar/aiei_crossplat_tuts', // url to git repo location
+                    credentialsId: 'sidshekar-jenkins-test']], //id you set under jenkins credentials
                     extensions: [
                         [$class: 'CloneOption', timeout: 120, shallow: true, depth: 1, noTags: false, honorRefspec: true],
                         [$class: 'CheckoutOption', timeout: 120],
