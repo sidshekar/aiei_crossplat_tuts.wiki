@@ -126,12 +126,14 @@ Welcome to the aiei_crossplat_tuts wiki!
       } // pipeline end
 
 
-# 4. On Jenkins server this is what happens
+# 4. Output - On Jenkins server PC this is what happens in Program Data folder 
 
 <img width="895" height="526" alt="image" src="https://github.com/user-attachments/assets/f122a399-c139-4e9c-bf42-6587e512bd1c" />
 
 
 <img width="996" height="221" alt="image" src="https://github.com/user-attachments/assets/64e30788-82b6-4bd2-a0ae-2e1c834fb2db" />
+
+#5. Jenkins Pipeline Output
 
 <img width="867" height="566" alt="image" src="https://github.com/user-attachments/assets/910d5188-796b-43da-907a-bf0e4509b9d0" />
 
