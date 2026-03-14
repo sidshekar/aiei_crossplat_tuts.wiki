@@ -128,7 +128,7 @@ Welcome to the aiei_crossplat_tuts wiki!
 
 # 4. On Jenkins server this is what happens
 
-<img width="733" height="514" alt="image" src="https://github.com/user-attachments/assets/f1f460ac-7991-416b-a174-cacf11a99ac6" />
+<img width="895" height="526" alt="image" src="https://github.com/user-attachments/assets/f122a399-c139-4e9c-bf42-6587e512bd1c" />
 
 
 <img width="996" height="221" alt="image" src="https://github.com/user-attachments/assets/64e30788-82b6-4bd2-a0ae-2e1c834fb2db" />
